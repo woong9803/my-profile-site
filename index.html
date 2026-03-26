@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이윤형 - 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #0f1a3f 100%);
+            color: #e5e7eb;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 배경 그리드 패턴 */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(100, 150, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 150, 255, 0.05) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 배경 Orb */
+        .gradient-orb {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            filter: blur(80px);
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            bottom: 100px;
+            left: -100px;
+            filter: blur(80px);
+        }
+
+        /* 타이핑 애니메이션 */
+        .typing-text::after {
+            content: '';
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* 네비게이션 스타일 */
+        nav {
+            backdrop-filter: blur(20px);
+            background: rgba(10, 15, 30, 0.5);
+            border-bottom: 1px solid rgba(100, 150, 255, 0.1);
+            position: relative;
+            z-index: 50;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+            transition: color 0.3s ease;
+        }
+
+        /* 호버 효과가 있는 카드 */
+        .glass-card {
+            background: rgba(15, 26, 63, 0.4);
+            border: 1px solid rgba(100, 150, 255, 0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            background: rgba(15, 26, 63, 0.6);
+            border-color: rgba(100, 150, 255, 0.4);
+            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.15),
+                        0 0 40px rgba(139, 92, 246, 0.1),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* 프로젝트 카드 */
+        .project-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(100, 200, 255, 0) 0%, rgba(139, 92, 246, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(100, 150, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2),
+                        0 0 30px rgba(139, 92, 246, 0.15);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        /* 스킬 배지 */
+        .skill-badge {
+            background: rgba(100, 150, 255, 0.08);
+            border: 1px solid rgba(100, 150, 255, 0.25);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .skill-badge:hover {
+            background: rgba(100, 150, 255, 0.15);
+            border-color: rgba(100, 150, 255, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+        }
+
+        /* CTA 버튼 */
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.4),
+                        0 0 40px rgba(139, 92, 246, 0.2);
+            transform: translateY(-2px);
+            border-color: rgba(100, 150, 255, 0.5);
+        }
+
+        /* 스크롤 스무스 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 텍스트 그라디언트 */
+        .gradient-text {
+            background: linear-gradient(135deg, #a8dadc 0%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 부제 텍스트 */
+        .text-gradient-light {
+            background: linear-gradient(135deg, #d4e5ff 0%, #b8d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 모바일 메뉴 */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(10, 15, 30, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 40;
+            padding-top: 80px;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 15px 30px;
+            font-size: 18px;
+            border-left: 3px solid rgba(100, 150, 255, 0);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            border-left-color: #60a5fa;
+            padding-left: 40px;
+        }
+
+        /* 구분선 */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(100, 150, 255, 0.3), transparent);
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block !important;
+            }
+
+            .desktop-menu {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .hamburger {
+                display: none !important;
+            }
+
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+
+        /* 섹션 스타일 */
+        section {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Contact 링크 */
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(100, 150, 255, 0.1);
+            border: 1px solid rgba(100, 150, 255, 0.25);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            font-size: 24px;
+        }
+
+        .contact-icon:hover {
+            background: rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- 배경 그리드 -->
+    <div class="grid-bg"></div>
+
+    <!-- 배경 Orb -->
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+
+    <!-- 네비게이션 -->
+    <nav class="fixed w-full top-0">
+        <div class="w-full px-6 py-5 flex justify-between items-center relative z-10">
+            <div class="text-3xl font-bold">
+                <span class="text-gray-400">◆</span>
+            </div>
+
+            <div class="flex items-center gap-12">
+                <!-- 데스크탑 메뉴 -->
+                <div class="desktop-menu flex gap-10">
+                    <a href="#about" class="text-gray-300 font-medium text-sm hover:text-blue-300">About</a>
+                    <a href="#skills" class="text-gray-300 font-medium text-sm hover:text-blue-300">Skills</a>
+                    <a href="#projects" class="text-gray-300 font-medium text-sm hover:text-blue-300">Projects</a>
+                    <a href="#contact" class="text-gray-300 font-medium text-sm hover:text-blue-300">Contact</a>
+                </div>
+
+                <!-- GitHub 버튼 -->
+                <a href="https://github.com" target="_blank" class="hidden md:block px-6 py-2 rounded-full bg-gray-700/30 text-gray-300 text-sm border border-gray-600/50 hover:bg-gray-700/50 transition">
+                    View GitHub
+                </a>
+            </div>
+
+            <!-- 모바일 햄버거 버튼 -->
+            <button class="hamburger text-gray-300 text-2xl" onclick="toggleMobileMenu()">
+                <span id="hamburger-icon">☰</span>
+            </button>
+        </div>
+
+        <!-- 모바일 메뉴 -->
+        <div id="mobileMenu" class="mobile-menu">
+            <a href="#about" onclick="closeMobileMenu()">About</a>
+            <a href="#skills" onclick="closeMobileMenu()">Skills</a>
+            <a href="#projects" onclick="closeMobileMenu()">Projects</a>
+            <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-5xl w-full text-center">
+            <p class="text-sm text-gray-400 mb-8 tracking-widest uppercase">Welcome to</p>
+
+            <h1 class="text-6xl md:text-8xl font-bold mb-8 gradient-text leading-tight">
+                이윤형
+            </h1>
+
+            <div class="mb-12">
+                <h2 class="text-2xl md:text-3xl font-semibold text-gray-300 mb-4">
+                    대학생 개발자
+                </h2>
+                <p class="text-gray-400 text-lg">
+                    새로운 기술을 배우고 혁신적인 프로젝트를 만드는 것을 좋아합니다.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center mb-20">
+                <a href="#contact" class="btn-primary px-10 py-4 rounded-lg font-semibold text-white">
+                    연락하기
+                </a>
+                <a href="#projects" class="px-10 py-4 rounded-lg font-semibold text-gray-300 border border-gray-600/50 hover:border-gray-500 transition">
+                    프로젝트 보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider max-w-6xl mx-auto"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 gradient-text">About Me</h2>
+
+            <div class="glass-card rounded-2xl p-10 md:p-16">
+                <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                    안녕하세요, 이윤형입니다. 저는 대학생으로서 컴퓨터 과학과 소프트웨어 개발에 열정을 가지고 있습니다.
+                </p>
+                <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                    Python을 중심으로 다양한 기술을 배우고 있으며, 실제 프로젝트를 통해 실무 경험을 쌓고 있습니다.
+                </p>
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    문제 해결과 창의적인 사고를 통해 의미 있는 솔루션을 만드는 것을 목표로 하고 있습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider max-w-6xl mx-auto"></div>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 gradient-text">Skills</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="skill-badge py-8 px-6 rounded-xl text-center glass-card">
+                    <div class="text-4xl mb-4">🐍</div>
+                    <p class="font-semibold text-gray-200">Python</p>
+                </div>
+                <div class="skill-badge py-8 px-6 rounded-xl text-center glass-card">
+                    <div class="text-4xl mb-4">🌐</div>
+                    <p class="font-semibold text-gray-200">HTML/CSS</p>
+                </div>
+                <div class="skill-badge py-8 px-6 rounded-xl text-center glass-card">
+                    <div class="text-4xl mb-4">⚙️</div>
+                    <p class="font-semibold text-gray-200">JavaScript</p>
+                </div>
+                <div class="skill-badge py-8 px-6 rounded-xl text-center glass-card">
+                    <div class="text-4xl mb-4">📊</div>
+                    <p class="font-semibold text-gray-200">Data Analysis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider max-w-6xl mx-auto"></div>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 gradient-text">Projects</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card rounded-xl p-8 md:p-10">
+                    <div class="text-5xl mb-6">🤖</div>
+                    <h3 class="text-2xl font-bold mb-4 text-blue-200">클로드 프로젝트</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        AI 기반의 혁신적인 프로젝트로, Claude API를 활용한 자동화 솔루션을 개발했습니다.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                            Python
+                        </span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                            AI/ML
+                        </span>
+                    </div>
+                    <a href="https://github.com" class="text-blue-300 hover:text-blue-200 font-semibold transition">
+                        코드 보기 →
+                    </a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card rounded-xl p-8 md:p-10">
+                    <div class="text-5xl mb-6">🔄</div>
+                    <h3 class="text-2xl font-bold mb-4 text-blue-200">Python 자동화</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        반복적인 업무를 자동화하는 Python 스크립트 개발. 효율성과 생산성을 높이는 도구들.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-500/20 text-green-300 border border-green-500/40">
+                            Python
+                        </span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                            Automation
+                        </span>
+                    </div>
+                    <a href="https://github.com" class="text-blue-300 hover:text-blue-200 font-semibold transition">
+                        코드 보기 →
+                    </a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card rounded-xl p-8 md:p-10">
+                    <div class="text-5xl mb-6">💼</div>
+                    <h3 class="text-2xl font-bold mb-4 text-blue-200">개인 포트폴리오</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        현대적인 웹 기술을 활용한 반응형 포트폴리오 웹사이트. Tailwind CSS로 제작.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                            HTML/CSS
+                        </span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                            Tailwind
+                        </span>
+                    </div>
+                    <a href="https://github.com" class="text-blue-300 hover:text-blue-200 font-semibold transition">
+                        코드 보기 →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider max-w-6xl mx-auto"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 gradient-text">Contact</h2>
+            <p class="text-lg text-gray-400 mb-16">
+                질문이나 협업 제안이 있으신가요? 언제든 연락해주세요!
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-10 justify-center items-center mb-20">
+                <a href="mailto:dldbsgud9803@gmail.com" class="btn-primary px-10 py-4 rounded-lg font-semibold text-white">
+                    📧 이메일 보내기
+                </a>
+                <a href="https://github.com" target="_blank" class="px-10 py-4 rounded-lg font-semibold text-gray-300 border border-gray-600/50 hover:border-gray-500 transition">
+                    🔗 GitHub
+                </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex justify-center gap-6 pt-8">
+                <a href="https://github.com" target="_blank" class="contact-icon">
+                    <span>🐙</span>
+                </a>
+                <a href="mailto:dldbsgud9803@gmail.com" class="contact-icon">
+                    <span>✉️</span>
+                </a>
+                <a href="#" class="contact-icon">
+                    <span>💼</span>
+                </a>
+                <a href="#" class="contact-icon">
+                    <span>🔗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 px-6 border-t border-gray-700/30 mt-32 relative z-10">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-500 text-sm">
+                © 2024 이윤형. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 모바일 메뉴 토글
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+
+            const hamburger = document.getElementById('hamburger-icon');
+            if (menu.classList.contains('active')) {
+                hamburger.textContent = '✕';
+            } else {
+                hamburger.textContent = '☰';
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.remove('active');
+            document.getElementById('hamburger-icon').textContent = '☰';
+        }
+
+        // 외부 클릭 시 모바일 메뉴 닫기
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+
+            if (!menu.contains(event.target) && !hamburger.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
